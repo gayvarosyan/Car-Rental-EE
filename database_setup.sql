@@ -1,0 +1,38 @@
+-- Create database
+CREATE DATABASE IF NOT EXISTS car_rental_db;
+USE car_rental_db;
+
+-- Create car table
+CREATE TABLE IF NOT EXISTS car (
+    ID INT AUTO_INCREMENT PRIMARY KEY,
+    BREND VARCHAR(100) NOT NULL,
+    MODEL VARCHAR(100) NOT NULL,
+    YEAR INT NOT NULL,
+    DAILY_RATE DECIMAL(10, 2) NOT NULL,
+    STATUS VARCHAR(20) NOT NULL
+);
+
+-- Create customer table
+CREATE TABLE IF NOT EXISTS customer (
+    ID INT AUTO_INCREMENT PRIMARY KEY,
+    NAME VARCHAR(100) NOT NULL,
+    SURNAME VARCHAR(100) NOT NULL,
+    LICENSE_NUMBER VARCHAR(50) NOT NULL,
+    PHONE VARCHAR(20),
+    EMAIL VARCHAR(100),
+    STATUS VARCHAR(20) NOT NULL
+);
+
+-- Create rental table
+CREATE TABLE IF NOT EXISTS rental (
+    ID INT AUTO_INCREMENT PRIMARY KEY,
+    car_id INT NOT NULL,
+    customer_id INT NOT NULL,
+    start_date DATE NOT NULL,
+    end_date DATE NOT NULL,
+    total_cost DECIMAL(10, 2) NOT NULL,
+    status VARCHAR(20) NOT NULL,
+    FOREIGN KEY (car_id) REFERENCES car(ID),
+    FOREIGN KEY (customer_id) REFERENCES customer(ID)
+);
+
